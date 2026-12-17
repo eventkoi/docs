@@ -421,6 +421,52 @@ if ( $url ) {
 }
 ```
 
+### Structured address (street, city, state, postcode, country)
+
+By default the handler saves one address line (`address1`). If your form collects a full address, save each part into the same `locations[0]` entry.
+
+EventKoi reads these keys on a location: `address1`, `address2`, `address3`, `city`, `state`, `zip`, `country`, `latitude`, `longitude`. Note that the postcode key is **`zip`**.
+
+**1. Change the form.** Replace field `9` (Venue address) with a Gravity Forms **Address** field. It stores its parts as sub-inputs: `9.1` street, `9.2` address line 2, `9.3` city, `9.4` state, `9.5` postcode, `9.6` country.
+
+**2. Replace the `locations` block in the handler** (the `if ( '' !== $venue_name || '' !== $venue_addr )` block) with:
+
+```php
+$location = array(
+    'id'          => wp_generate_uuid4(),
+    'type'        => 'inperson',
+    'name'        => $venue_name,
+    'address1'    => sanitize_text_field( rgar( $entry, '9.1' ) ),
+    'address2'    => sanitize_text_field( rgar( $entry, '9.2' ) ),
+    'address3'    => '',
+    'city'        => sanitize_text_field( rgar( $entry, '9.3' ) ),
+    'state'       => sanitize_text_field( rgar( $entry, '9.4' ) ),
+    'zip'         => sanitize_text_field( rgar( $entry, '9.5' ) ),
+    'country'     => sanitize_text_field( rgar( $entry, '9.6' ) ),
+    'latitude'    => '',
+    'longitude'   => '',
+    'embed_gmap'  => false,
+    'gmap_link'   => '',
+    'virtual_url' => '',
+);
+
+if ( '' !== $location['name'] || '' !== $location['address1'] ) {
+    update_post_meta( $event_id, 'locations', array( $location ) );
+
+    // Keep the `location` and `address1` meta in sync with the first location,
+    // as the EventKoi editor does.
+    update_post_meta( $event_id, 'location', $location );
+    update_post_meta( $event_id, 'address1', $location['address1'] );
+}
+```
+
+Notes:
+
+- Provide at least a `name` or an `address1`; the location is saved when either is filled.
+- `inperson` is the current location type. `physical`, used in the earlier snippets, is still accepted and converted automatically.
+- Don't call `Event::update_meta()` with only a `locations` array. It saves the whole event and resets any field you leave out of the call (dates, tickets settings and so on). Use `update_post_meta` as above.
+- If your site uses a custom designated **Location taxonomy**, EventKoi builds the venue from the taxonomy term and ignores `locations` meta, so this variation only applies to the built-in locations.
+
 ### Recurring events
 
 Recurring events use a different storage shape (`date_type = recurring` plus a `recurrence_rules` array). They are intentionally out of scope for a public submission form — the rule shape is non-trivial and easy to fill out incorrectly. The recommended pattern: accept simple single/multi-day events through Gravity Forms, then let an admin convert to recurring inside the EventKoi editor when needed.
@@ -552,6 +598,7 @@ See the [Event Submission Field Reference](./event-submission-fields.md) for the
 | All-day | `7.1` | `event_days[0].all_day` |
 | Venue name | `8` | `locations[0].name` |
 | Venue address | `9` | `locations[0].address1` |
+| Address parts (optional, see [Structured address](#structured-address-street-city-state-postcode-country)) | `9.1`–`9.6` | `locations[0].address1`, `address2`, `city`, `state`, `zip`, `country` |
 | Calendar | `10` | `event_cal` taxonomy term |
 | — | — | `date_type = standard` |
 | — | — | `standard_type = single` |
