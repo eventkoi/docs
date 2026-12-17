@@ -466,7 +466,6 @@ Notes:
 - `inperson` is the current location type. `physical`, used in the earlier snippets, is still accepted and converted automatically.
 - Don't call `Event::update_meta()` with only a `locations` array. It saves the whole event and resets any field you leave out of the call (dates, tickets settings and so on). Use `update_post_meta` as above.
 - If your site uses a custom designated **Location taxonomy**, EventKoi builds the venue from the taxonomy term and ignores `locations` meta, so this variation only applies to the built-in locations.
-- The Gravity Forms Address field returns the country name, not a country code.
 
 ### Recurring events
 
