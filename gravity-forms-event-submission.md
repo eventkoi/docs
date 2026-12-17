@@ -453,8 +453,8 @@ $location = array(
 if ( '' !== $location['name'] || '' !== $location['address1'] ) {
     update_post_meta( $event_id, 'locations', array( $location ) );
 
-    // Older templates and integrations still read these two keys. The EventKoi
-    // editor keeps them in sync with the first location; do the same here.
+    // Keep the `location` and `address1` meta in sync with the first location,
+    // as the EventKoi editor does.
     update_post_meta( $event_id, 'location', $location );
     update_post_meta( $event_id, 'address1', $location['address1'] );
 }
@@ -462,7 +462,7 @@ if ( '' !== $location['name'] || '' !== $location['address1'] ) {
 
 Notes:
 
-- Only `address1` and `name` are needed. Leave any part you don't collect as an empty string.
+- Provide at least a `name` or an `address1`; the location is saved when either is filled.
 - `inperson` is the current location type. `physical`, used in the earlier snippets, is still accepted and converted automatically.
 - Don't call `Event::update_meta()` with only a `locations` array. It saves the whole event and resets any field you leave out of the call (dates, tickets settings and so on). Use `update_post_meta` as above.
 - If your site uses a custom designated **Location taxonomy**, EventKoi builds the venue from the taxonomy term and ignores `locations` meta, so this variation only applies to the built-in locations.
