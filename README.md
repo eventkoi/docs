@@ -44,6 +44,12 @@ Add your own content to events in the calendar grid, such as images or custom fi
 
 ➡️ **[Customize What Events Show in the Calendar Grid](./calendar-grid-content.md)**
 
+### Calendar CSS Classes
+
+Restyle the toolbar, month, week and list views with CSS, using the calendar's own classes.
+
+➡️ **[Style the Calendar with CSS](./calendar-css-classes.md)**
+
 ### RSVP Custom Fields
 
 Add custom fields to the RSVP form with a code snippet: split the Name field into first/last name, collect phone numbers, meal choices, and more.
