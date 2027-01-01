@@ -6,6 +6,25 @@ To add your own content to events in the grid, such as an image or a custom fiel
 
 ---
 
+# Check your editor's style settings first
+
+You may not need CSS. This is what you can style without it:
+
+| How you add the calendar | Calendar style settings |
+| --- | --- |
+| Block editor (EK Events Calendar block) | Accent colour |
+| Elementor (EventKoi Calendar widget) | The most options: colours, day names, toolbar buttons, search box, view switcher and list view text. Filter buttons and event count in Pro |
+| Bricks (EventKoi Calendar element, Pro) | Day names only: typography, colour, background and hover colours |
+| Beaver Builder (EventKoi Calendar module) | Day names only: typography, colour, background and hover colours |
+| Divi 4 and Divi 5 (EventKoi Calendar module) | No calendar-specific style settings |
+| Shortcode | None of its own |
+
+Every method also follows the calendar's own colour, set under **Events > Calendars**.
+
+For anything else, use the classes below. They work however you add the calendar.
+
+---
+
 # Before you start
 
 - **Add `!important`.** EventKoi marks many of its own styles `!important`, so a plain rule often has no effect.
@@ -131,9 +150,3 @@ The `.eventkoi-grid-event` classes appear only when you add your own content wit
 | `.eventkoi-calendar-count` | Pro | The event count |
 | `.eventkoi-pagination` | Pro | The page numbers |
 | `.eventkoi-calendar-list-meta` | Lite | The row that holds the timezone label in list view |
-
----
-
-# Using Elementor?
-
-The EventKoi Calendar widget for Elementor has its own style controls. Try those before writing CSS.
